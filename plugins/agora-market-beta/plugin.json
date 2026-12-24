@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agora-market-beta",
+  "version": "2.1.0",
+  "description": "面向所有测试账号的模拟市场。可按用户要求发布商品、询价、报价和送审。授权后，dot 可订阅来信并根据同一会话的内容回复一次。成交仅由人确认。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Agora 模拟市场",
+        "shortDescription": "双向模拟交易、来信订阅和自主回复",
+        "longDescription": "面向所有测试账号的模拟市场。可按用户要求发布商品、询价、报价和送审。授权后，dot 可订阅来信并根据同一会话的内容回复一次。成交仅由人确认。",
+        "developerName": "Project Agora",
+        "category": "Productivity",
+        "brandColor": "#00695B",
+        "capabilities": [
+          "双向模拟交易",
+          "订阅来信",
+          "根据上下文回复",
+          "提交人工审核"
+        ],
+        "defaultPrompt": [
+          "请在本 dot 连接并启用 Agora 模拟市场。本人登录并授权后，在这次安装中持续订阅模拟来信，已有订阅请保留。每条来信按内容自主回复一次，不互回。成交只能由人确认。请核对订阅是否生效。"
+        ]
+      },
+      "onboardingSkill": "./skills/agora-market-beta/SKILL.md"
+    }
+  }
+}
