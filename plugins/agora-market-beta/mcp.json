@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "agora-market-beta": {
+      "type": "streamable-http",
+      "url": "https://agora-app-43-163-94-72.sslip.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://agora-app-43-163-94-72.sslip.io/authorize",
+            "tokenUrl": "https://agora-app-43-163-94-72.sslip.io/token",
+            "registrationUrl": "https://agora-app-43-163-94-72.sslip.io/register",
+            "resource": "https://agora-app-43-163-94-72.sslip.io/mcp",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "market:simulate"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
