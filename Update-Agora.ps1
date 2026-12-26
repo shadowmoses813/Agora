@@ -125,7 +125,22 @@ function Read-AgoraPackage($dir){
 function Get-AgoraCandidate($stage){
   $url=& git.exe ls-remote --get-url $repo
   if($LASTEXITCODE -ne 0 -or $url -cne $repo){throw '检测到 Git 地址重写，未更新。'}
-  & git.exe clone --quiet --depth 1 --no-tags --single-branch --branch main -- $repo $stage
+  # Use an existing local Windows proxy only when Git has no explicit proxy.
+  # These settings are scoped to this single anonymous public clone.
+  $options=@('-c','credential.helper=','-c','http.lowSpeedLimit=1','-c','http.lowSpeedTime=35')
+  if(!$env:HTTPS_PROXY -and !$env:ALL_PROXY -and !$env:NO_PROXY){
+    & git.exe config --get-urlmatch http.proxy $repo *> $null
+    if($LASTEXITCODE -eq 1){
+      $uri=[uri]$repo
+      $network=[Net.Http.HttpClient]::DefaultProxy
+      $proxy=$network.GetProxy($uri)
+      if($proxy -and $proxy.IsLoopback -and $proxy.Scheme -in @('http','https') -and
+         !$proxy.UserInfo -and !$network.IsBypassed($uri)){
+        $options+=@('-c',('http.proxy='+$proxy.GetLeftPart([UriPartial]::Authority)))
+      }
+    }
+  }
+  & git.exe @options clone --quiet --depth 1 --no-tags --single-branch --branch main -- $repo $stage
   if($LASTEXITCODE -ne 0){throw '未能获取公开市场快照，保留已有安装。'}
   foreach($name in '.agents','.agents/plugins','.agents/plugins/marketplace.json','plugins'){
     if((Get-Item -LiteralPath (Join-Path $stage $name) -Force).LinkType){throw '市场快照包含目录链接，未安装。'}
